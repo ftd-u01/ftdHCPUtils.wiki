@@ -40,7 +40,10 @@ calcTSNR(signal, times=NULL, remove.linear=FALSE, na.rm=TRUE)
 * Returns - tSNR value for the signal
 
 ## Examples
-If you have already summarized your data (perhaps via QuANTs) then you can use the calcTSNR function, here we are assuming you have a data.frame, 'dat',  with the following columns: Value=ROI mean values, Time=Time index for ROI mean. You can leave out 'times' if timepoints are all evenly spaced or if remove.linear is set to FALSE
+If you have already summarized your data (perhaps via QuANTs) then you can use the calcTSNR function, here we are assuming you have a data.frame, 'dat',  with the following columns: 
+* Value=ROI mean values
+* Time=Time index for ROI mean. 
+You can leave out 'times' if timepoints are all evenly spaced or if remove.linear is set to FALSE
 ```R 
 tSNR = calcTSNR(dat$Value, dat$Times, remove.linear=T)
 ```
