@@ -1,15 +1,24 @@
 # Calculating tSNR
-## Image Level
+## Image Level: 
+imageTSNR(image, labelImage, times=NULL, labels=NULL, remove.linear=FALSE)
 
+### Parameters
+* image - image in which to measure tSNR
+* labelImage - image of labeled regions, tSNR will be measured per region
+* times - optional array of time indices to used (default = all times)
+* labels - optional subset of labels in which to calculate tSNR
+* remove.linear - flag to remove linear trends before calculating tSNR
+* Returns - data.frame with two columns
+  * Label - value of the label in labelImage
+  * tSNR - tSNR for the corresponding Label
+
+### Examples
 To calculate tSNR within a label (or set of labels) for a 4D image:
 ```R
 img = antsImageRead("mri.nii.gz").                #4D antsImage
 seg = antsImageRead("mri_labels.nii.gz").         #3D antsImage
 tSNR = imageTSNR( img, seg, remove.linear=TRUE)
 ```
-The above will return a data.frame with the following columns:
-* Label - value of the label in 'seg'
-* tSNR - tSNR for the corresponding Label
 
 To restrict the calculation to a subset of possible time-points and labels:
 ```R
