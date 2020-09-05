@@ -29,8 +29,18 @@ times = c(1,10,20,30) # time index into 'img'
 tSNR = imageTSNR( img, seg, labels=labels, times=times, remove.linear=TRUE)
 ```
 
-## Data Level
-If you have already summarized your data (perhaps via QuANTs) then you can use the calcTSNR function, here we are assuming you have a data.frame, 'dat',  with the following columns: Value=ROI mean values, Time=Time index for ROI mean. You can leave out 'times' if timepoints are all evenly spaced.
+## Data Level:
+calcTSNR( signal, times=NULL, remove.linear=FALSE, na.rm=TRUE )
+
+## Parameters
+* signal - array of values
+* times - optional time values associated with each value in 'signal' [default=c(1:length(signal)]
+* remove.linear - flag to remove linear trends from the signal
+* na.rm - ignore NA's in the signal
+* Returns - tSNR value for the signal
+
+## Examples
+If you have already summarized your data (perhaps via QuANTs) then you can use the calcTSNR function, here we are assuming you have a data.frame, 'dat',  with the following columns: Value=ROI mean values, Time=Time index for ROI mean. You can leave out 'times' if timepoints are all evenly spaced or if remove.linear is set to FALSE
 ```R 
 tSNR = calcTSNR( dat$Value, dat$Times, remove.linear=T)
 ```
