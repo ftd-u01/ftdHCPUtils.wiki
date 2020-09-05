@@ -1,4 +1,9 @@
 # Calculating tSNR
+Functions described here:
+* calcTSNR() - get tSNR from an array of values
+* imageTSNR() - get tSNR from an image and corresponding ROIs
+* mapTSNR() - get voxelwise TSNR [WIP]
+
 ## Image Level: 
 imageTSNR(image, labelImage, times=NULL, labels=NULL, remove.linear=FALSE)
 
