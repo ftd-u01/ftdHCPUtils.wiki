@@ -17,7 +17,7 @@ To calculate tSNR within a label (or set of labels) for a 4D image:
 ```R
 img = antsImageRead("mri.nii.gz").                #4D antsImage
 seg = antsImageRead("mri_labels.nii.gz").         #3D antsImage
-tSNR = imageTSNR( img, seg, remove.linear=TRUE)
+tSNR = imageTSNR(img, seg, remove.linear=TRUE)
 ```
 
 To restrict the calculation to a subset of possible time-points and labels:
@@ -26,11 +26,11 @@ img = antsImageRead("mri.nii.gz")
 seg = antsImageRead("mri_labels.nii.gz")
 labels = c(1,2,3) # label values as they appear in 'seg'
 times = c(1,10,20,30) # time index into 'img'
-tSNR = imageTSNR( img, seg, labels=labels, times=times, remove.linear=TRUE)
+tSNR = imageTSNR(img, seg, labels=labels, times=times, remove.linear=TRUE)
 ```
 
 ## Data Level:
-calcTSNR( signal, times=NULL, remove.linear=FALSE, na.rm=TRUE )
+calcTSNR(signal, times=NULL, remove.linear=FALSE, na.rm=TRUE)
 
 ## Parameters
 * signal - array of values
@@ -42,6 +42,6 @@ calcTSNR( signal, times=NULL, remove.linear=FALSE, na.rm=TRUE )
 ## Examples
 If you have already summarized your data (perhaps via QuANTs) then you can use the calcTSNR function, here we are assuming you have a data.frame, 'dat',  with the following columns: Value=ROI mean values, Time=Time index for ROI mean. You can leave out 'times' if timepoints are all evenly spaced or if remove.linear is set to FALSE
 ```R 
-tSNR = calcTSNR( dat$Value, dat$Times, remove.linear=T)
+tSNR = calcTSNR(dat$Value, dat$Times, remove.linear=T)
 ```
 
