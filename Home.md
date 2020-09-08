@@ -1,2 +1,3 @@
 # Currently Implemented
 * [[ tSNR ]]
+* [[ wScore ]]
