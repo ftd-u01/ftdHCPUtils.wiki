@@ -16,12 +16,12 @@ calcWScore( controlData, subjectData, target, predictors )
 
 ```R
 cValue = sample(40,20)                   # random control values
-Group = factor( sample(2,20,replace=T)) # random 2-level control group
+cGroup = factor(sample(2,20,replace=T))  # random 2-level control group
 cVar =  sample(40,20)+20                 # random continuous control variable
 sValue = sample(40,10)
-sGroup = factor( sample(2,10,replace=T))
+sGroup = factor(sample(2,10,replace=T))
 sVar = sample(40,10)+20
 cData = data.frame(Value=cValue, Group=cGroup, Var=cVar)
 sData = data.frame(Value=sValue, Group=sGroup, Var=sVar)
-sData#wScore = calcWScore( cData, sData, 'Value', 'Group + Var')
+sData$wScore = calcWScore(cData, sData, 'Value', 'Group + Var')
 ```
